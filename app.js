@@ -5,9 +5,9 @@ const express = require("express");
 
 const indexRouter = require("./routes/indexRouter");
 const apiRouter = require("./routes/apiRouter");
-
+const adminRouter = require("./routes/adminRouter");
 const app = express();
-
+app.set("trust proxy", 1);
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 
@@ -22,6 +22,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
 app.use("/api", apiRouter);
+app.use("/admin", adminRouter);
 app.use("/", indexRouter);
 
 app.use((req, res) => {

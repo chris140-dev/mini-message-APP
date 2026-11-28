@@ -83,3 +83,5 @@ a { color: var(--accent); }
 }
 
 .empty { color: var(--muted); }
+.button.danger { background: var(--danger); }
+.button.danger:hover { background: #8f1c12; }

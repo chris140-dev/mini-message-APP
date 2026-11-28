@@ -22,5 +22,14 @@ async function insertMessage(username, text) {
   );
   return rows[0];
 }
+async function deleteMessage(id) {
+  await pool.query("DELETE FROM messages WHERE id = $1", [id]);
+}
 
+module.exports = {
+  getAllMessages,
+  getMessageById,
+  insertMessage,
+  deleteMessage,
+};
 module.exports = { getAllMessages, getMessageById, insertMessage };

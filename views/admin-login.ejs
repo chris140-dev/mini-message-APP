@@ -1,0 +1,15 @@
+<%- include("partials/header", { title }) %>
+
+<h1>Admin login</h1>
+
+<% if (error) { %>
+  <ul class="errors"><li><%= error %></li></ul>
+<% } %>
+
+<form method="POST" action="/admin/login" class="form">
+  <label for="password">Password</label>
+  <input type="password" id="password" name="password" autocomplete="current-password" required />
+  <button type="submit" class="button">Log in</button>
+</form>
+
+<%- include("partials/footer") %>

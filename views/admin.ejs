@@ -1,0 +1,29 @@
+<%- include("partials/header", { title }) %>
+
+<h1>Inbox (<%= messages.length %>)</h1>
+
+<form method="POST" action="/admin/logout">
+  <button type="submit" class="button">Log out</button>
+</form>
+
+<% if (messages.length === 0) { %>
+  <p class="empty">No messages yet.</p>
+<% } else { %>
+  <ul class="messages">
+    <% messages.forEach((message) => { %>
+      <li class="message">
+        <p class="message-text"><%= message.text %></p>
+        <p class="message-meta">
+          <strong><%= message.username %></strong>
+          <span>&middot; <%= formatDate(message.added) %> &middot; #<%= message.id %></span>
+        </p>
+        <form method="POST" action="/admin/messages/<%= message.id %>/delete"
+              onsubmit="return confirm('Delete this message?');">
+          <button type="submit" class="button danger">Delete</button>
+        </form>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
+
+<%- include("partials/footer") %>
