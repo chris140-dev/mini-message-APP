@@ -1,0 +1,22 @@
+<%- include("partials/header", { title }) %>
+
+<h1><%= title %></h1>
+
+<% if (messages.length === 0) { %>
+  <p class="empty">No messages yet. <a href="/new">Write the first one!</a></p>
+<% } else { %>
+  <ul class="messages">
+    <% messages.forEach((message) => { %>
+      <li class="message">
+        <p class="message-text"><%= message.text %></p>
+        <p class="message-meta">
+          <strong><%= message.username %></strong>
+          <span>&middot; <%= formatDate(message.added) %></span>
+        </p>
+        <a class="open-link" href="/messages/<%= message.id %>">Open</a>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
+
+<%- include("partials/footer") %>

@@ -1,0 +1,19 @@
+<%- include("partials/header", { title }) %>
+
+<h1>Message details</h1>
+
+<article class="message detail">
+  <p class="message-text"><%= message.text %></p>
+  <dl>
+    <dt>From</dt>
+    <dd><%= message.username %></dd>
+    <dt>Added</dt>
+    <dd><%= formatDate(message.added) %></dd>
+    <dt>ID</dt>
+    <dd>#<%= message.id %></dd>
+  </dl>
+</article>
+
+<p><a href="/">&larr; Back to all messages</a></p>
+
+<%- include("partials/footer") %>
